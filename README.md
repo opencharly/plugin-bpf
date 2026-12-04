@@ -58,7 +58,7 @@ The authored `plugin_input` is validated at runtime against the self-contained
   embedded `bpf-skill:` skill entity.
 - `charly.yml` — the root project manifest (`discover: candy`), plus the
   `check-bpf-local` R10 witness bed.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 
 ## Related
 
