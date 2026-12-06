@@ -57,8 +57,6 @@ func verbReply(in params.BpfInput) string {
 	switch {
 	case in.Lsm:
 		return lsmReportText()
-	case in.Status != nil:
-		return renderStatusText(collectStatus(), false)
 	default:
 		return renderStatusText(collectStatus(), false)
 	}
