@@ -46,7 +46,9 @@ func TestVerbDispatch_LsmGateDisabled(t *testing.T) {
 
 func TestVerbDispatch_StatusReport(t *testing.T) {
 	writeLsm(t, "capability,landlock,lockdown,yama,bpf")
-	out := verbReply(params.BpfInput{Status: &params.BpfStatusInput{}})
+	in := params.BpfInput{}
+	in.Status.LSMHasBPF = true
+	out := verbReply(in)
 	for _, k := range []string{"BPF kernel feature report", "lsm list", "bpf LSM", "BTF vmlinux"} {
 		if !strings.Contains(out, k) {
 			t.Fatalf("verb status report missing %q: %s", k, out)
