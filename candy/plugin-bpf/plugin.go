@@ -41,11 +41,12 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // plugin.providers declaration still lists command:bpf (that drives the CLI-grammar
 // prescan + the baked `.providers` manifest).
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.243.0001",
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{
 			{Class: "verb", Word: "bpf", InputDef: "#BpfInput", Primary: "lsm"},
 		},
-		schemaFS)
+		schemaFS,
+	)
 }
 
 // CliMain is the plugin's CLI entrypoint (command:bpf dispatch — `charly bpf …`).
