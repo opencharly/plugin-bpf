@@ -46,7 +46,6 @@ func NewMeta() pb.PluginMetaServer {
 			{Class: "verb", Word: "bpf", InputDef: "#BpfInput", Primary: "lsm"},
 		},
 		schemaFS,
-		sdk.FromModule("github.com/opencharly/plugin-bpf/candy/plugin-bpf"),
 	)
 }
 
